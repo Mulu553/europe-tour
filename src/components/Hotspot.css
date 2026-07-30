@@ -1,0 +1,67 @@
+.hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  z-index: 10;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.hotspot-ring {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  transition: all 0.35s var(--ease-out-expo);
+  animation: pulseRing 2.8s ease-in-out infinite;
+}
+
+.hotspot-dot {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff;
+  transition: all 0.35s var(--ease-out-expo);
+}
+
+.hotspot:hover .hotspot-ring {
+  border-color: var(--accent);
+  border-width: 2px;
+  animation: none;
+  width: 26px;
+  height: 26px;
+}
+
+.hotspot:hover .hotspot-dot {
+  background: var(--accent);
+  transform: scale(1.8);
+}
+
+.hotspot-label {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.7rem;
+  letter-spacing: 1.5px;
+  color: var(--text-primary);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-out-expo);
+  text-shadow: 0 1px 8px rgba(0,0,0,0.7);
+  pointer-events: none;
+}
+
+.hotspot:hover .hotspot-label {
+  opacity: 1;
+}

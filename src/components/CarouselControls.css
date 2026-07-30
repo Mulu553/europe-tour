@@ -1,0 +1,115 @@
+.carousel {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* ===== Progress Bars ===== */
+.carousel-progress {
+  display: flex;
+  gap: 6px;
+}
+
+.carousel-progress-track {
+  width: 48px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  border-radius: 1px;
+  cursor: pointer;
+  padding: 0;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+
+.carousel-progress-track:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.carousel-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 1px;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+/* ===== Controls ===== */
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.carousel-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 50%;
+  color: var(--text-secondary);
+  transition: all 0.3s;
+  cursor: pointer;
+  background: none;
+}
+
+.carousel-btn:hover {
+  border-color: rgba(255,255,255,0.35);
+  color: var(--text-primary);
+}
+
+.carousel-btn-play {
+  width: 36px;
+  height: 36px;
+  border-color: var(--accent-dim);
+  color: var(--accent);
+}
+
+.carousel-btn-play:hover {
+  border-color: var(--accent);
+  background: rgba(200, 169, 126, 0.1);
+}
+
+.carousel-counter {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+}
+
+.carousel-counter-current {
+  color: var(--text-primary);
+}
+
+.carousel-counter-sep {
+  color: var(--text-tertiary);
+  margin: 0 1px;
+}
+
+.carousel-counter-total {
+  color: var(--text-tertiary);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .carousel {
+    bottom: 1.25rem;
+  }
+
+  .carousel-progress-track {
+    width: 32px;
+  }
+}

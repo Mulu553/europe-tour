@@ -1,0 +1,245 @@
+.scene-view {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ===== Placeholder ===== */
+.scene-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+}
+
+.scene-placeholder-content {
+  text-align: center;
+  animation: fadeInUp 0.8s var(--ease-out-expo);
+}
+
+.scene-placeholder-title {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 400;
+  color: var(--text-primary);
+  letter-spacing: 2px;
+  margin-bottom: 0.5rem;
+}
+
+.scene-placeholder-cn {
+  font-size: 0.85rem;
+  color: var(--text-tertiary);
+  margin-bottom: 2.5rem;
+  letter-spacing: 2px;
+}
+
+.scene-quick-nav {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.scene-quick-btn {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--text-secondary);
+  padding: 0.6rem 1.5rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 2px;
+  transition: all 0.35s var(--ease-out-expo);
+}
+
+.scene-quick-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent-dim);
+  background: rgba(200, 169, 126, 0.06);
+}
+
+/* ===== Background ===== */
+.scene-bg-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.scene-bg {
+  position: absolute;
+  inset: 0;
+}
+
+.scene-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scene-bg.leaving {
+  animation: sceneLeave 0.75s var(--ease-out-expo) forwards;
+  z-index: 1;
+}
+
+.scene-bg.entering {
+  animation: sceneEnter 0.8s var(--ease-out-expo) forwards;
+  z-index: 2;
+}
+
+.scene-bg.active {
+  z-index: 0;
+}
+
+.scene-gradient {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(
+    180deg,
+    rgba(10,10,10,0.25) 0%,
+    rgba(10,10,10,0.08) 35%,
+    rgba(10,10,10,0.08) 65%,
+    rgba(10,10,10,0.78) 100%
+  );
+  pointer-events: none;
+}
+
+/* ===== Hotspots layer ===== */
+.scene-hotspots {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.scene-hotspots > * {
+  pointer-events: auto;
+}
+
+/* ===== Scene Info Card ===== */
+.scene-info {
+  position: absolute;
+  bottom: 5rem;
+  left: 3rem;
+  z-index: 20;
+  max-width: 440px;
+  animation: slideUpCard 0.7s var(--ease-out-expo) 0.15s both;
+}
+
+.scene-info-caption {
+  display: block;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.7rem;
+  letter-spacing: 5px;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+}
+
+.scene-info-city {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 400;
+  color: var(--text-primary);
+  line-height: 1;
+  letter-spacing: 2px;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.scene-info-cn {
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: var(--text-tertiary);
+  letter-spacing: 2px;
+}
+
+.scene-info-tagline {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  letter-spacing: 0.2px;
+}
+
+/* ===== City Navigation Dots ===== */
+.scene-city-nav {
+  position: absolute;
+  right: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.scene-city-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.3);
+  background: transparent;
+  transition: all 0.35s var(--ease-out-expo);
+  position: relative;
+  cursor: pointer;
+}
+
+.scene-city-dot.active {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(200, 169, 126, 0.4);
+}
+
+.scene-city-dot:hover {
+  border-color: rgba(255,255,255,0.6);
+}
+
+.scene-city-dot.active:hover {
+  border-color: var(--accent);
+}
+
+.scene-city-dot-label {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.scene-city-dot:hover .scene-city-dot-label {
+  opacity: 1;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .scene-info {
+    bottom: 6.5rem;
+    left: 1.5rem;
+    right: 1.5rem;
+    max-width: none;
+  }
+
+  .scene-info-city {
+    font-size: 2rem;
+  }
+
+  .scene-city-nav {
+    right: 0.75rem;
+    gap: 1rem;
+  }
+
+  .scene-placeholder-title {
+    font-size: 1.6rem;
+  }
+}

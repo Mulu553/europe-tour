@@ -1,0 +1,209 @@
+.cover {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.cover-bg {
+  position: absolute;
+  inset: 0;
+}
+
+.cover-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: kenBurns 20s var(--ease-out-expo) forwards alternate;
+}
+
+.cover-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10,10,10,0.65) 0%,
+    rgba(10,10,10,0.55) 40%,
+    rgba(10,10,10,0.78) 100%
+  );
+}
+
+/* ===== Content ===== */
+.cover-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 2rem;
+  max-width: 900px;
+  animation: fadeIn 1s var(--ease-out-expo);
+}
+
+.cover-header {
+  margin-bottom: 4rem;
+}
+
+.cover-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 1.1;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.cover-title-line {
+  display: block;
+}
+
+.cover-title-line.accent {
+  color: var(--accent);
+  font-style: italic;
+  letter-spacing: 6px;
+}
+
+.cover-subtitle {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--text-secondary);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.cover-subtitle-cn {
+  font-weight: 300;
+  opacity: 0.45;
+  font-size: 0.8rem;
+  text-transform: none;
+}
+
+/* ===== City Grid ===== */
+.cover-city-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.cover-city-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 1.5rem 1rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-subtle);
+  border-radius: 2px;
+  backdrop-filter: blur(8px);
+  transition: all 0.45s var(--ease-out-expo);
+  opacity: 0;
+  animation: fadeInUp 0.7s var(--ease-out-expo) forwards;
+  cursor: pointer;
+}
+
+.cover-city-card:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: var(--accent-dim);
+  transform: translateY(-3px);
+}
+
+.cover-city-index {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  letter-spacing: 4px;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.cover-city-name {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: 1px;
+}
+
+.cover-city-subtitle {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  letter-spacing: 1px;
+}
+
+.cover-city-cn {
+  font-size: 0.7rem;
+  color: var(--text-tertiary);
+  font-weight: 300;
+  letter-spacing: 2px;
+}
+
+/* ===== Scroll Hint ===== */
+.cover-scroll-hint {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  animation: fadeIn 1.2s var(--ease-out-expo) 1s both;
+}
+
+.cover-scroll-text {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+}
+
+.cover-scroll-mouse {
+  width: 22px;
+  height: 34px;
+  border: 1.5px solid rgba(255,255,255,0.2);
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+}
+
+.cover-scroll-wheel {
+  width: 3px;
+  height: 7px;
+  background: var(--accent);
+  border-radius: 2px;
+  animation: scrollWheel 1.8s ease-in-out infinite;
+}
+
+@keyframes scrollWheel {
+  0%, 100% { opacity: 1; transform: translateY(0); }
+  50%      { opacity: 0.3; transform: translateY(8px); }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .cover-city-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  .cover-city-card {
+    padding: 1rem 0.75rem;
+  }
+
+  .cover-city-name {
+    font-size: 1.1rem;
+  }
+
+  .cover-header {
+    margin-bottom: 2.5rem;
+  }
+}

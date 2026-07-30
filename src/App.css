@@ -1,0 +1,17 @@
+/* App layout */
+#root {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app-wrapper {
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+
+.app-wrapper::-webkit-scrollbar {
+  width: 0;
+}
